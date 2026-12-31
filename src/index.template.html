@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Aurora — a quiet, atmospheric music application with soft glass surfaces, editorial curation and an immersive now-playing experience.">
+  <title>Aurora — Soft Glass Music</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314151c'/%3E%3Cpath d='M16 5c3 4 3 7.5 0 11.5C13 12.5 13 9 16 5Z' fill='%23dfe6ff'/%3E%3Cpath d='M7 11c4.5.5 7 2.6 9 6.4-4.6-.5-7-2.6-9-6.4Zm18 0c-4.5.5-7 2.6-9 6.4 4.6-.5 7-2.6 9-6.4Z' fill='%23a9bbff'/%3E%3C/svg%3E">
+  <!-- Fully self-contained: no external requests. Typography uses locally installed Inter / SF Pro / Segoe UI. -->
+  <style>
+/*__STYLES__*/
+  </style>
+</head>
+<body>
+
+  <!-- Lucide-style icon sprite (ISC) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 20 9 12l10-8z" fill="currentColor" stroke="none"/><rect x="4" y="4" width="3" height="16" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 4l10 8-10 8z" fill="currentColor" stroke="none"/><rect x="17" y="4" width="3" height="16" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.8-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-repeat-one" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/><path d="M11 10h1v4"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+    <symbol id="i-volume-1" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></symbol>
+    <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-queue" viewBox="0 0 24 24"><path d="M21 15V6"/><path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><path d="M12 12H3"/><path d="M16 6H3"/><path d="M12 18H3"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4"/><path d="M3 5h4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="4"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></symbol>
+    <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/><path d="M6 12c0-1.7.7-3.2 1.8-4.2"/><path d="M18 12c0 1.7-.7 3.2-1.8 4.2"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+    <symbol id="i-audio-lines" viewBox="0 0 24 24"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  </svg>
+
+  <!-- Atmosphere -->
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-noise"></div>
+    <div class="ambient-vignette"></div>
+  </div>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Aurora navigation">
+      <button class="brand" data-route="home" aria-label="Aurora home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <defs><linearGradient id="bmA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#a9bbff"/></linearGradient></defs>
+            <path d="M12 3.2c2.3 3.2 2.3 5.8 0 8.8-2.3-3-2.3-5.6 0-8.8Z" fill="url(#bmA)"/>
+            <path d="M4.6 7.4c3.8.4 5.8 2.1 7.4 5.2-3.8-.4-5.8-2.1-7.4-5.2Z" fill="url(#bmA)" opacity=".72"/>
+            <path d="M19.4 7.4c-3.8.4-5.8 2.1-7.4 5.2 3.8-.4 5.8-2.1 7.4-5.2Z" fill="url(#bmA)" opacity=".72"/>
+            <path d="M5.2 16.8c2.1-1.5 4.3-1.7 6.8-.6 2.5-1.1 4.7-.9 6.8.6-2.2 2-4.5 3-6.8 3s-4.6-1-6.8-3Z" fill="url(#bmA)" opacity=".55"/>
+          </svg>
+        </span>
+        <span class="brand-copy"><span class="wordmark">Aurora</span><span class="brand-sub">Soft Glass Music</span></span>
+      </button>
+
+      <nav class="nav" aria-label="Main">
+        <button class="nav-item active" data-route="home" data-nav="home" aria-current="page">
+          <svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg><span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" data-route="search" data-nav="search">
+          <svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><span class="nav-label">Search</span>
+        </button>
+        <button class="nav-item" data-route="library" data-nav="library">
+          <svg class="ico" aria-hidden="true"><use href="#i-library"></use></svg><span class="nav-label">Your Library</span>
+        </button>
+        <button class="nav-item" data-route="liked" data-nav="liked">
+          <svg class="ico" aria-hidden="true"><use href="#i-heart"></use></svg><span class="nav-label">Liked Songs</span>
+        </button>
+        <button class="nav-item" data-route="settings" data-nav="settings">
+          <svg class="ico" aria-hidden="true"><use href="#i-settings"></use></svg><span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="side-section"><span>Your playlists</span><span class="count">07</span></div>
+      <div class="playlist-list" id="sidebarPlaylists"></div>
+
+      <button class="side-profile" data-route="settings" aria-label="Open profile settings">
+        <span class="avatar" aria-hidden="true">M</span>
+        <span class="sp-meta"><span class="name">Mika Rossi</span><span class="plan">Aurora Premium</span></span>
+        <svg class="ico" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+      </button>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="hist">
+            <button class="icon-btn" id="backBtn" aria-label="Go back" disabled><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+            <button class="icon-btn" id="forwardBtn" aria-label="Go forward" disabled><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+          <button class="mobile-brand" data-route="home" aria-label="Aurora home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <defs><linearGradient id="bmB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#a9bbff"/></linearGradient></defs>
+                <path d="M12 3.2c2.3 3.2 2.3 5.8 0 8.8-2.3-3-2.3-5.6 0-8.8Z" fill="url(#bmB)"/>
+                <path d="M4.6 7.4c3.8.4 5.8 2.1 7.4 5.2-3.8-.4-5.8-2.1-7.4-5.2Z" fill="url(#bmB)" opacity=".72"/>
+                <path d="M19.4 7.4c-3.8.4-5.8 2.1-7.4 5.2 3.8-.4 5.8-2.1 7.4-5.2Z" fill="url(#bmB)" opacity=".72"/>
+                <path d="M5.2 16.8c2.1-1.5 4.3-1.7 6.8-.6 2.5-1.1 4.7-.9 6.8.6-2.2 2-4.5 3-6.8 3s-4.6-1-6.8-3Z" fill="url(#bmB)" opacity=".55"/>
+              </svg>
+            </span>
+            <span class="wordmark">Aurora</span>
+          </button>
+          <div class="topbar-title-wrap">
+            <span class="topbar-title" id="topbarTitle">Home</span>
+            <span class="topbar-context" id="topbarContext"></span>
+          </div>
+        </div>
+
+        <form class="topbar-search" id="topbarSearch" role="search">
+          <svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input id="globalSearch" type="search" placeholder="Search songs, artists, albums" aria-label="Search songs, artists, albums and playlists" autocomplete="off" spellcheck="false">
+          <span class="kbd" aria-hidden="true">⌘ K</span>
+        </form>
+
+        <div class="topbar-right">
+          <button class="icon-btn mobile-only" data-route="search" aria-label="Search"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></button>
+          <button class="icon-btn" data-action="expand" aria-label="Open now playing" title="Now playing"><svg class="ico" aria-hidden="true"><use href="#i-expand"></use></svg></button>
+          <button class="profile-chip" data-route="settings" aria-label="Open profile settings">
+            <span class="avatar" aria-hidden="true">M</span><span>Mika</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="content" id="content" tabindex="-1">
+        <div class="page" id="page"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mini player -->
+  <section class="mini-player" id="miniPlayer" aria-label="Now playing">
+    <div class="mp-left">
+      <button class="mp-track" id="mpTrack" data-action="expand" aria-label="Open now playing">
+        <img class="mp-art" id="mpArt" alt="">
+        <span class="mp-meta"><span class="mp-title" id="mpTitle"></span><span class="mp-artist" id="mpArtist"></span></span>
+      </button>
+      <button class="like-btn" id="mpLike" data-action="like" aria-label="Like current song"><svg class="ico" aria-hidden="true"><use href="#i-heart"></use></svg></button>
+    </div>
+
+    <div class="mp-center">
+      <div class="mp-controls">
+        <button class="ctrl-btn small" data-action="shuffle" aria-label="Shuffle" title="Shuffle"><svg class="ico" aria-hidden="true"><use href="#i-shuffle"></use></svg></button>
+        <button class="ctrl-btn" data-action="prev" aria-label="Previous track" title="Previous"><svg class="ico" aria-hidden="true"><use href="#i-prev"></use></svg></button>
+        <button class="mp-play" id="mpPlay" data-action="toggle-play" aria-label="Play"><svg class="ico" id="mpPlayIcon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+        <button class="ctrl-btn" data-action="next" aria-label="Next track" title="Next"><svg class="ico" aria-hidden="true"><use href="#i-next"></use></svg></button>
+        <button class="ctrl-btn small" data-action="repeat" aria-label="Repeat: off" title="Repeat"><svg class="ico" aria-hidden="true"><use href="#i-repeat"></use></svg></button>
+      </div>
+      <div class="mp-progress">
+        <span class="mp-time" id="mpCur">0:00</span>
+        <div class="bar" id="mpBar" data-seek="progress" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="228" aria-valuenow="0"><div class="bar-fill" id="mpFill"></div></div>
+        <span class="mp-time" id="mpDur">0:00</span>
+      </div>
+    </div>
+
+    <div class="mp-right">
+      <div class="mp-volume">
+        <svg class="ico" id="volIcon" aria-hidden="true"><use href="#i-volume"></use></svg>
+        <div class="bar volume" id="mpVolBar" data-seek="volume" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><div class="bar-fill" id="volFill"></div></div>
+      </div>
+      <button class="icon-btn" data-action="expand" aria-label="Expand player" title="Expand player"><svg class="ico" aria-hidden="true"><use href="#i-expand"></use></svg></button>
+    </div>
+  </section>
+
+  <!-- Expanded player -->
+  <div class="expanded" id="expanded" role="dialog" aria-modal="true" aria-label="Now playing" aria-hidden="true">
+    <div class="exp-bg exp-bg-a" id="expBgA"></div>
+    <div class="exp-bg exp-bg-b" id="expBgB"></div>
+    <div class="exp-scrim"></div>
+
+    <div class="exp-shell">
+      <header class="exp-top">
+        <div class="exp-label"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Now playing</div>
+        <div class="exp-top-actions">
+          <button class="exp-icon-btn" id="lyricsBtn" data-action="lyrics" aria-pressed="false" aria-label="Show lyrics" title="Lyrics">
+            <svg class="ico" aria-hidden="true"><use href="#i-mic"></use></svg><span class="btn-label">Lyrics</span>
+          </button>
+          <button class="exp-icon-btn" id="queueBtn" data-action="queue" aria-expanded="false" aria-controls="queuePanel" aria-label="Show queue" title="Queue">
+            <svg class="ico" aria-hidden="true"><use href="#i-queue"></use></svg><span class="btn-label">Queue</span>
+          </button>
+          <button class="icon-btn" id="expClose" data-action="collapse" aria-label="Minimize player" title="Minimize"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+        </div>
+      </header>
+
+      <div class="exp-body">
+        <div class="exp-art-col">
+          <div class="exp-art"><img id="expArt" alt=""></div>
+        </div>
+
+        <div class="exp-info" id="expInfo">
+          <div class="exp-main" id="expMain">
+            <div class="exp-album" id="expAlbum"></div>
+            <div class="exp-title-row">
+              <h2 class="exp-title" id="expTitle"></h2>
+              <button class="like-btn" id="expLike" data-action="like" aria-label="Like current song"><svg class="ico" aria-hidden="true"><use href="#i-heart"></use></svg></button>
+            </div>
+            <div class="exp-artist" id="expArtist"></div>
+
+            <div class="exp-progress">
+              <div class="bar" id="expBar" data-seek="progress" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="228" aria-valuenow="0"><div class="bar-fill" id="expFill"></div></div>
+              <div class="exp-time-row"><span id="expCur">0:00</span><span id="expDur">0:00</span></div>
+            </div>
+
+            <div class="exp-controls">
+              <button class="ctrl-btn" data-action="shuffle" aria-label="Shuffle" title="Shuffle"><svg class="ico" aria-hidden="true"><use href="#i-shuffle"></use></svg></button>
+              <button class="ctrl-btn" data-action="prev" aria-label="Previous track" title="Previous"><svg class="ico" aria-hidden="true"><use href="#i-prev"></use></svg></button>
+              <button class="play-btn-lg" id="expPlay" data-action="toggle-play" aria-label="Play" title="Play"><svg class="ico" id="expPlayIcon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+              <button class="ctrl-btn" data-action="next" aria-label="Next track" title="Next"><svg class="ico" aria-hidden="true"><use href="#i-next"></use></svg></button>
+              <button class="ctrl-btn" data-action="repeat" aria-label="Repeat: off" title="Repeat"><svg class="ico" aria-hidden="true"><use href="#i-repeat"></use></svg></button>
+            </div>
+
+            <div class="exp-extras">
+              <div class="exp-volume">
+                <svg class="ico" id="expVolIcon" aria-hidden="true"><use href="#i-volume"></use></svg>
+                <div class="bar volume" id="expVolBar" data-seek="volume" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><div class="bar-fill" id="expVolFill"></div></div>
+              </div>
+              <div class="exp-actions">
+                <span class="badge accent" title="High fidelity audio"><svg class="ico" aria-hidden="true"><use href="#i-audio-lines"></use></svg>Lossless</span>
+                <span class="badge" title="Spatial audio mix">Spatial</span>
+              </div>
+            </div>
+
+            <div class="exp-facts" id="expFacts"></div>
+          </div>
+
+          <div class="exp-lyrics" id="expLyrics">
+            <div class="lyrics-kicker">Lyrics · <span id="lyricsTrack"></span></div>
+            <div id="lyricLines"></div>
+            <p class="lyrics-note">Lyrics are illustrative in this demo library.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="queue-panel" id="queuePanel" aria-label="Up next">
+        <div class="queue-head">
+          <div><h3>Up next</h3><span id="queueCount"></span></div>
+          <button class="icon-btn" data-action="queue" aria-label="Close queue"><svg class="ico" aria-hidden="true"><use href="#i-x"></use></svg></button>
+        </div>
+        <div class="queue-list" id="queueList"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div><h3 id="modalTitle"></h3><p id="modalSub"></p></div>
+        <button class="modal-close" id="modalClose" aria-label="Close dialog"><svg class="ico" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg><span id="toastText"></span></div>
+
+  <script>
+/*__DATA__*/
+  </script>
+  <script>
+/*__APP__*/
+  </script>
+</body>
+</html>
